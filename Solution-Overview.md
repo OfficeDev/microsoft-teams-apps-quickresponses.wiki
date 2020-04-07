@@ -37,16 +37,16 @@ Quick Responses Bot application has the following components:
 **App service:** The app service implements the Bot experience by providing end points for user communication. App service will provide interface to process data sync operation between exchange and table storage. It also hosts the custom UI page to provide search operation on added responses.
 
 - **Quick Responses App Service Plan:** App service plan will host one web app built on ASP.NET CORE 2.1 for running bot service. The app majorly performs below actions:
-	Application fetch data from Azure Table storage to get responses information. More details on table schema can be found at [Data store](/wiki/Data-stores.md) section.
+	Application fetch data from Azure Table storage to get responses information. More details on table schema can be found at [Data store](Data-stores) section.
 
-**Task Module UI component:** Task modules are invoked for 2 actions i.e. manage user responses and manage company responses. Task module is built using React library.
+**Task module UI component:** Task modules are invoked for 2 actions i.e. manage user responses and manage company responses. Task module is built using React library.
 
 **Azure bot service:** Azure bot service is developed using BOT SDK v4. Quick Responses web app endpoint is registered as messaging end point in bot registration portal.
 
- **Azure table storage:** Azure table storage to store application data and user configuration values. Details are provided in section [Data stores](/Data-stores).
+ **Azure table storage:** Azure table storage to store application data and user configuration values. Details are provided in section [Data stores](Data-store).
 
-**IHostService:** Recurrence triggered IHostService to hit Table Storage for performing sync operations on every 10 minutes.
+**IHostedService:** Recurrence triggered [IHostedService](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/host/hosted-services?view=aspnetcore-2.1&tabs=visual-studio#ihostedservice-interface-1) to hit Table Storage for performing sync operations on every 10 minutes.
 
-**Application Insights:** Application insights is used for tracking and logging. Details are provided in section [Telemetry](/Telemetry.md).
+**Application Insights:** Application insights is used for tracking and logging. Details are provided in section [Telemetry](Telemetry).
 
 **Data stores:** The web app is using Azure table storage for data storage due to its cost-effective pricing model and providing support for No-SQL data models.
