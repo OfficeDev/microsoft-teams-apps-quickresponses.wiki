@@ -1,5 +1,3 @@
-# Troubleshooting
-
 **General template issues**
  
  **1. No results found in search for responses.**
