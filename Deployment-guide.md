@@ -1,6 +1,3 @@
-
-#Deployment guide
-
 ## Prerequisites
 
 To begin, you will need:  
@@ -21,13 +18,13 @@ To begin, you will need:
  - Name your application - if you are following the template for a default deployment, we recommend "Quick Responses".
  - Select the Supported account type as Accounts in any organizational directory.
 
-![Registration page](/wiki/images/RegistrationPage.png)
+[[Images/RegistrationPage.PNG|Azure App Registration Page]]
  - Click Register.
  - Once it is created, Azure displays the Overview page for the app.
 	- Record the Application (client) ID value. You will use this value later as the Client ID when you register your Microsoft Azure Active Directory application with your bot.
 	- Also record the Directory (tenant) ID value. You will also use this to register this application with your bot.
 
-![Overview page](/wiki/images/OverviewPage.png)
+[[/Images/OverviewPage.PNG|Azure overview page]]
  - In the navigation pane, click Certificates & secrets to create a secret for your application.
  - Under Client secrets, click New client secret.
  - Add a description to identify this secret from others you might need to create for this app, such as bot login.
@@ -38,12 +35,13 @@ You now have an application registered in Microsoft Azure Active Directory.
 
 ### Step 2: Deploy to your Azure subscription
  - Click on the "Deploy to Azure" button below.
+
 [![Deploy to Azure](https://camo.githubusercontent.com/8305b5cc13691600fbda2c857999c4153bee5e43/68747470733a2f2f617a7572656465706c6f792e6e65742f6465706c6f79627574746f6e2e706e67)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FOfficeDev%2Fmicrosoft-teams-apps-quickresponses%2Fmaster%2FDeployment%2Fazuredeploy.json)
+
  - When prompted, log in to your Azure subscription.
  - Azure will create a "Custom deployment" based on the ARM template and ask you to fill in the template parameters.
- - Select a subscription and resource group.
- - We recommend creating a new resource group.
- - The resource group location MUST be in a datacenter that supports: Application Insights; Storage Account. For an up-to-date list, click [here](https://azure.microsoft.com/en-us/global-infrastructure/services/?products=functions,cognitive-services,search,monitor), and select a region where the following services are available:
+ - Select the subscription and create a new resource group (recommended).
+ - The resource group location MUST be in a data center that supports: Application Insights; Storage Account. For an up-to-date list, click [here](https://azure.microsoft.com/en-us/global-infrastructure/services/?products=functions,cognitive-services,search,monitor), and select a region where the following services are available:
  - Application Insights
  - Azure storage account
  - Enter a "Base Resource Name", which the template uses to generate names for the other resources.
@@ -61,7 +59,7 @@ You now have an application registered in Microsoft Azure Active Directory.
    
 	- To get team URL in Microsoft Teams, navigate to 'Teams' section at left sidebar. Then click over desired team and click on ellipses next to team name. Select 'Get link to team' and in a pop-up, you will get link for selected team.
 
-![Get Team URL](/wiki/images/GetTeamUrl.png)
+[[/Images/GetTeamUrl.png|Get Team URL from Teams]]
         
 Make sure that the values are copied as-is, with no extra spaces. The template checks that GUIDs are exactly 36 characters.
 
@@ -96,8 +94,8 @@ Create two Teams app packages: one for users to install personally, and one to b
 
 3. Change the `botId` placeholder to your Azure Active Directory application's ID from above. This is the same GUID that you entered in the template under "Bot Client ID".
 
-4. In the "validDomains" section, replace the <<appDomain>> with your bot App Service's domain. This will be [BaseResourceName].azurewebsites.net. For example if you chose "contosoQuickResponses" as the base name, change the placeholder to contosoQuickResponses.azurewebsites.net.
-![manifest](/wiki/images/manifest.png)
+4. In the "validDomains" section, replace the `appDomain` with your bot App Service's domain. This will be [BaseResourceName].azurewebsites.net. For example if you chose "contosoQuickResponses" as the base name, change the placeholder to contosoQuickResponses.azurewebsites.net.
+[[/Images/Manifest.PNG|Teams Manifest]]
 
 5. Save and Rename `manifest-user.json` file to a file named `manifest.json`.
 
@@ -107,7 +105,7 @@ Create two Teams app packages: one for users to install personally, and one to b
 
 7. Delete the `manifest.json` file.
 
-![manifest](/wiki/images/manifest-user.png)
+[[/Images/manifest-user.PNG|User manifest]]
 
 Repeat the steps above but with the file `Manifest\manifest-admin.json`. Name the resulting package `QuickResponses-admin.zip`, so you know that this is the app for admins.
 
